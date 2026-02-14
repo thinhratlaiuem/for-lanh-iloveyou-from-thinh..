@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lanh 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#ff9ecf,#ff4d94);
+    font-family:Arial;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    margin-top:120px;
+}
+
+h1{
+    font-size:24px;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.yes{
+    background:white;
+    color:#ff4d94;
+}
+
+.no{
+    background:#ff0040;
+    color:white;
+    position:fixed;
+}
+
+#loveMessage{
+    display:none;
+    margin-top:100px;
+    font-size:22px;
+}
+
+/* tim rơi */
+.heart{
+    position:fixed;
+    top:-10px;
+    color:red;
+    font-size:20px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{ transform:translateY(100vh); }
+}
+
+/* hiệu ứng nổ */
+.explosion{
+    position:fixed;
+    font-size:30px;
+    animation:explode 0.6s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{ transform:scale(1); opacity:1; }
+    100%{ transform:scale(3); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="game">
+    <h1 id="question">🥺 Em bé Lành có nhớ em không?</h1>
+    <button class="yes" onclick="answerYes(event)">Có 🍊</button>
+    <button class="no" id="noBtn">Không 😏</button>
+</div>
+
+<div id="loveMessage">
+    <h2>Happy Valentine’s Day ❤️</h2>
+    <p>
+        You are the sweetest and most beautiful girl in my world.<br>
+        Thank you for loving me and staying with me every day.<br>
+        I promise to love you more and more forever.
+    </p>
+    <h3>Thịnh yêu em bé Lành của Thịnh rất nhiều 💖</h3>
+</div>
+
+<script>
+let step = 1;
+let noBtn = document.getElementById("noBtn");
+
+/* YES + hiệu ứng nổ */
+function answerYes(e){
+
+    createExplosion(e.clientX, e.clientY);
+
+    if(step === 1){
+        document.getElementById("question").innerText =
+        "🥺 Em bé Lành có yêu em không?";
+        step = 2;
+    }else{
+        document.getElementById("game").style.display = "none";
+        document.getElementById("loveMessage").style.display = "block";
+    }
+}
+
+/* tim nổ */
+function createExplosion(x,y){
+    for(let i=0;i<8;i++){
+        let boom = document.createElement("div");
+        boom.classList.add("explosion");
+        boom.innerHTML="💥";
+        boom.style.left = (x-10) + "px";
+        boom.style.top = (y-10) + "px";
+        document.body.appendChild(boom);
+
+        setTimeout(()=>{ boom.remove(); },600);
+    }
+}
+
+/* nút Không tự né chuột */
+document.addEventListener("mousemove",function(e){
+    let rect = noBtn.getBoundingClientRect();
+
+    let distanceX = e.clientX - (rect.left + rect.width/2);
+    let distanceY = e.clientY - (rect.top + rect.height/2);
+
+    let distance = Math.sqrt(distanceX*distanceX + distanceY*distanceY);
+
+    if(distance < 120){
+        let x = Math.random() * (window.innerWidth - 100);
+        let y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+});
+
+/* tạo tim rơi */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },5000);
+}
+
+setInterval(createHeart,200);
+</script>
+
+</body>
+</html>
